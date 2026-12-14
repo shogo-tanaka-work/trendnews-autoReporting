@@ -31,19 +31,5 @@
       "Read(./**/*.{key,pem,p12,pfx})",
       "Read(./**/credentials.json)"
     ]
-  },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash|Read|Write|Edit|MultiEdit|Grep|Glob",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$(git rev-parse --show-toplevel)/.agents/hooks/pre-tool-use.mjs\"",
-            "timeout": 5
-          }
-        ]
-      }
-    ]
   }
 }
