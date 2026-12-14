@@ -161,6 +161,7 @@ agents:
     - docs-researcher
     - researcher
     - developer
+    - operator
   canonical_responsibility: aidd.yml
   claude_adapter: .claude/agents
   codex_adapter: .codex/agents
