@@ -159,6 +159,8 @@ agents:
     - code-reviewer
     - security-auditor
     - docs-researcher
+    - researcher
+    - developer
   canonical_responsibility: aidd.yml
   claude_adapter: .claude/agents
   codex_adapter: .codex/agents

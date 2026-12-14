@@ -30,6 +30,13 @@
 
 いずれも読み取り専用で、変更の採否は親エージェントが判断する。報告を鵜呑みにせず、根拠を確認してから反映する。
 
+ai-business-os の担当の定義を読む subagent もある。どちらも ai-business-os の 1〜3層を相対パスで読んでから動く。
+
+- 情報源の設定を見直す、集めたニュースから発信の候補を選ぶとき → `researcher`（差分は `agents/researcher.local.md`）
+- この repo を作る・直すとき → `developer`（差分はこのファイル）
+
+`agents/` には、ai-business-os の担当の定義（`../../../30_実行部隊/`）に足す、この repo での差分を置く。
+
 ## Git
 
 - Conventional Commitsを使い、本文は日本語で書く。
