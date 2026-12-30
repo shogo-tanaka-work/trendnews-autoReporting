@@ -4,7 +4,7 @@
 （はてブ / Hacker News / Qiita / Zenn / GitHub 急上昇 / Google Trends）を自動収集して
 SQLite へ蓄積し、新着だけを Slack へ Block Kit で通知する Tech Intelligence 基盤。
 
-- **引き継ぎメモ（ミニ PC 作業はここから）: [docs/引き継ぎメモ.md](docs/引き継ぎメモ.md)**
+- **引き継ぎメモ（自宅サーバー作業はここから）: [docs/引き継ぎメモ.md](docs/引き継ぎメモ.md)**
 - 仕様: [docs/SPEC.md](docs/SPEC.md)
 - アーキテクチャ決定記録: [docs/ARCH.md](docs/ARCH.md)
 - 元要件: [tech-intelligence-requirements.md](tech-intelligence-requirements.md)
@@ -53,7 +53,7 @@ curl -X POST http://127.0.0.1:3000/admin/collect \
   -d '{"category":"engineer_news"}'
 ```
 
-## Ubuntu ミニ PC へのデプロイ
+## 自宅サーバー（Ubuntu）へのデプロイ
 
 このリポジトリを**置いた場所のまま** systemd から動かす。コードも秘密値も複製しないので、
 更新は `git pull` のあとにスクリプトを実行し直すだけでよい。
@@ -114,20 +114,20 @@ sqlite3 data/tech-radar.sqlite \
 ネタ週報は Slack で気づくための入口で、掘る対象を選ぶのは `archive/` の台帳。
 
 ```
-[Mac] 開発 ──push──> GitHub ──pull──> [ミニ PC] 毎日 09:00 収集・日曜に通知
+[Mac] 開発 ──push──> GitHub ──pull──> [自宅サーバー] 毎日 09:00 収集・日曜に通知
                                           ├─ Slack へ通知
                                           └─ archive/YYYY/MM/*.md を commit して push
 [Mac] pull ──> チェックを付けた行を picks/ へ ──> 発信運用から symlink
 ```
 
-1. ミニ PC が `archive/YYYY/MM/YYYY-MM-DD.md` を commit → Mac で pull
+1. 自宅サーバーが `archive/YYYY/MM/YYYY-MM-DD.md` を commit → Mac で pull
 2. 掘りたい項目のチェックボックスを埋め、`picks/` へ切り出す
 3. 発信運用側から `picks/` の該当ファイルへ symlink を張る
 
 台帳は**通知できた分だけ**書き出す。Slack 送信に失敗した記事は次回に再送されるため、
 送信前に書くと同じ日の台帳を二度書くことになる。
 
-`archive/` を push し返すので、ミニ PC の SSH 鍵に**書き込み権限**が要る
+`archive/` を push し返すので、自宅サーバーの SSH 鍵に**書き込み権限**が要る
 （deploy key なら Allow write access）。サービスはリポジトリの所有ユーザーとして動くので、
 普段 `git push` に使っている鍵がそのまま使われる。
 

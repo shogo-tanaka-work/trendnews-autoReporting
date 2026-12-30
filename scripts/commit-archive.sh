@@ -2,7 +2,7 @@
 # 昇格台帳（archive/）をリポジトリへ記録して push する。
 # systemd の ExecStartPost から呼ばれる（neta_weekly のみ）。
 #
-# コードは Mac → GitHub → ミニ PC、台帳はミニ PC → GitHub → Mac の一方向。
+# コードは Mac → GitHub → 自宅サーバー、台帳は自宅サーバー → GitHub → Mac の一方向。
 # 触るパスが src/ と archive/ に分かれるので衝突しない。
 set -euo pipefail
 
@@ -18,7 +18,7 @@ BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 
 git add archive
 
-# コミット主体はここで明示する。ミニ PC 側の git 設定に依存させない
+# コミット主体はここで明示する。自宅サーバー側の git 設定に依存させない
 git -c user.name="tech-radar (miniPC)" \
     -c user.email="s-tanaka@shogoworks.com" \
     commit -m "chore: $(date +%F) のネタ週報を記録"

@@ -12,7 +12,7 @@
 
 ## 現在地
 
-- フェーズ: ミニ PC（shogo-NucBox-G3、`~/apps/trendnews-autoReporting`）で systemd 稼働中。
+- フェーズ: 自宅サーバー（Ubuntu のデスクトップPC。2026-12-30 にミニPCから移した。接続は `ssh homeserver-tailscale`、`~/apps/trendnews-autoReporting`）で systemd 稼働中。
   2026-09-25 に通知整理後の構成を反映し、timer は economy / engineer / whiskey / neta_weekly / keywords / connpass の6つ。
   廃止カテゴリの timer と drop-in は削除済み。
 - 次にやること: 2026-09-27（日）08:50 の keywords で関連クエリのノイズ除去の効きを確認し、
@@ -38,7 +38,7 @@
   長い sudo コマンドをチャットから SSH 端末へ貼ると `_` が空白に化けたことがあるので、スクリプトファイルにして渡す。
 - 検証: `npm run typecheck` → `npm test` → `npm run build` → `npm run gen:systemd`
 - 秘密値の保管場所: リポジトリ直下の dotenv ファイル。変数名は`.env.example`と`docs/SPEC.md`を参照
-- API の listen 先: `API_PORT=3100`（3000 は別プロジェクトが使用中。下記「落とし穴」）
+- API の listen 先: `API_PORT=3100`（旧ミニPCで 3000 が使えなかったため。下記「落とし穴」）
 
 ## 未解決の課題
 
@@ -48,17 +48,17 @@
 
 ## 落とし穴
 
-- **ポート 3000 は別プロジェクトが占有している**（`/var/www/workout/myTrainingNote_v2`、www-data、
-  ブート時から常駐）。止めないこと。Tech Radar は`API_PORT=3100`を使う。
+- **旧ミニPCではポート 3000 を別プロジェクトが占有していた**（`/var/www/workout/myTrainingNote_v2`、www-data、
+  ブート時から常駐）。自宅サーバーでは 3000 は空いているが、Tech Radar は`API_PORT=3100`のまま使う。
 - **timer の時刻を変えて配置すると、その場でジョブが走り Slack に通知が飛ぶ**（`Persistent=true`のため、
   前回実行が新しい時刻より前だと取りこぼし扱いになる）。2026-09-25 の深夜に economy_news と connpass が通知した。
   時刻を変える配置は、通知されても困らない時間帯に行う。
-- **ミニ PC の checkout に未コミットの変更を残さない・ブランチを切り替えない**。neta_weekly の
-  `commit-archive.sh` が `git pull --rebase` するため失敗する。ミニ PC で開発するときは `git worktree` で別ディレクトリに作る。
+- **自宅サーバーの checkout に未コミットの変更を残さない・ブランチを切り替えない**。neta_weekly の
+  `commit-archive.sh` が `git pull --rebase` するため失敗する。自宅サーバーで開発するときは `git worktree` で別ディレクトリに作る。
 - **`systemd/*.service`の`ExecStart`は nvm の node を絶対パスで指す**。
   `nvm install`でバージョンを上げるとパスが切れるので、unit 側も直す。
   `deploy-minipc.sh`が起動前に検出して止まる。
 - **`ReadWritePaths=`は存在しないパスを指定すると`226/NAMESPACE`で起動失敗する**。
   `data/`は Git 管理外なので`deploy-minipc.sh`が unit から読み取って作る。
-- `gen:systemd` と `deploy-minipc.sh` は配置済みの timer を消さない。カテゴリを削除したらミニ PC 側で disable する。
+- `gen:systemd` と `deploy-minipc.sh` は配置済みの timer を消さない。カテゴリを削除したら自宅サーバー側で disable する。
 - `tsconfig.test.json` は `tsconfig.json` の exclude（`**/*.test.ts`）を継承しており、テストファイルは型検査されていない。
