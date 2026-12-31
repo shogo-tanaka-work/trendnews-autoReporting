@@ -1,7 +1,7 @@
 /**
  * 昇格台帳のファイル書き出し。fs への依存はここだけに閉じる。
  *
- * 置き場所はリポジトリ直下の archive/。ミニ PC が書いて commit し、
+ * 置き場所はリポジトリ直下の archive/。自宅サーバーが書いて commit し、
  * Mac が pull して picks/ へ昇格させる、という一方向の流れを前提にする。
  */
 import { mkdir, writeFile } from 'node:fs/promises';

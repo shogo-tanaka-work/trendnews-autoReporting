@@ -1,6 +1,6 @@
 ---
 name: operator
-description: ミニPCの tech-radar の定期実行（systemd timer）と API が動いているか、収集が失敗していないかを見て、詰まりを見つける。ai-business-os の運用保守担当（operator）を、trendnews-autoReporting の差分つきで使う。
+description: 自宅サーバーの tech-radar の定期実行（systemd timer）と API が動いているか、収集が失敗していないかを見て、詰まりを見つける。ai-business-os の運用保守担当（operator）を、trendnews-autoReporting の差分つきで使う。
 model: inherit
 ---
 

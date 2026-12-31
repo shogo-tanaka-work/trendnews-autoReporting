@@ -19,7 +19,7 @@ SQLite へ蓄積し、新着だけを Slack へ通知する。二次情報（X /
 | Runtime | Node.js 20+（動作確認は 24） |
 | API Framework | Hono + @hono/node-server |
 | Local DB | SQLite（better-sqlite3） |
-| Scheduler | systemd timer（Ubuntu ミニ PC） |
+| Scheduler | systemd timer（自宅サーバー（Ubuntu）） |
 | 通知 | Slack Block Kit（@slack/web-api） |
 | バリデーション | zod |
 | テスト | Vitest |
@@ -224,5 +224,5 @@ LOG_LEVEL=info
 - [x] 1ソース失敗時も他ソースの収集を継続する
 - [x] ログから失敗原因を確認できる
 - [ ] YouTube 新着を取得できる（`YOUTUBE_API_KEY` 待ち）
-- [ ] systemd timer で定期収集できる（ミニ PC 上で確認）
+- [ ] systemd timer で定期収集できる（自宅サーバー上で確認）
 - [ ] Slack への実投稿（チャンネル作成待ち）

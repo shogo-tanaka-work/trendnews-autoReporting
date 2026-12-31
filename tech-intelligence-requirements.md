@@ -502,7 +502,7 @@ TanStack Routerを実践的に試す場所として管理画面が適してい�
 SQLite
 ```
 
-自宅ミニPC上に配置する。
+自宅サーバー上に配置する。
 
 ### 理由
 
@@ -601,7 +601,7 @@ error_message
 
 # 11. Batch / Scheduler
 
-UbuntuミニPC上では、
+自宅サーバー（Ubuntu）上では、
 
 ```text
 systemd service
@@ -1063,7 +1063,7 @@ Cron Triggers
 
 へ移行。
 
-自宅ミニPCで問題なく運用できている場合、無理に移行する必要はない。
+自宅サーバーで問題なく運用できている場合、無理に移行する必要はない。
 
 ---
 

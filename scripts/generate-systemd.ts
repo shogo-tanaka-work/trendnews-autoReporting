@@ -42,7 +42,7 @@ function main(): void {
   console.log(`生成しました: ${OUTPUT_DIR}`);
   for (const line of generated) console.log(`  ${line}`);
   console.log('');
-  console.log('ミニ PC への反映:');
+  console.log('自宅サーバーへの反映:');
   console.log('  # 配置・ビルド・unit 登録・timer 有効化まで一括で行う');
   console.log('  sudo bash scripts/deploy-minipc.sh');
   console.log('');

@@ -1,10 +1,10 @@
 # 運用保守担当（operator）の trendnews-autoReporting での差分
 
-ai-business-os の `30_実行部隊/operator_運用保守担当.md` を、tech-radar（この repo）のミニPCでの動きを点検するときに使う差分。共通の意図と基準（1〜3層）は上書きしない。
+ai-business-os の `30_実行部隊/operator_運用保守担当.md` を、tech-radar（この repo）の自宅サーバーでの動きを点検するときに使う差分。共通の意図と基準（1〜3層）は上書きしない。
 
-## ミニPCで動くもの
+## 自宅サーバーで動くもの
 
-この repo はミニPCの `~/apps/trendnews-autoReporting` に置いた場所のまま、systemd から動く（`README.md` の「Ubuntu ミニ PC へのデプロイ」）。
+この repo は自宅サーバーの `~/apps/trendnews-autoReporting` に置いた場所のまま、systemd から動く（`README.md` の「自宅サーバー（Ubuntu）へのデプロイ」）。
 
 | unit | 何をするか | いつ |
 |---|---|---|
@@ -16,7 +16,7 @@ ai-business-os の `30_実行部隊/operator_運用保守担当.md` を、tech-r
 
 ## 見るもの
 
-| 知りたいこと | 見る場所（ミニPCの `~/apps/trendnews-autoReporting` で） |
+| 知りたいこと | 見る場所（自宅サーバーの `~/apps/trendnews-autoReporting` で） |
 |---|---|
 | 次にいつ動くか、前回いつ動いたか | `systemctl list-timers 'tech-radar-*'` |
 | 1回の実行の出力 | `journalctl -u tech-radar-collect@<カテゴリ> --since today` |
